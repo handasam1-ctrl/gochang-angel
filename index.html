@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>천사와 걷는 고창</title>
+<meta name="claude:search" content="공음면 예전교회에서 떠나 무장읍성, 책마을해리, 책이있는풍경, 고수면, 성송면, 대산면, 고창서점마을을 돌아오는 고창 입체 순례 지도입니다. 실제 표고와 도로 위에서 에스겔 1장의 네 생물이 순례자를 맞이하고 함께 걷습니다. 선운사, 문수사 단풍나무 숲, 삼태마을 왕버들 숲, 학원농장 청보리밭, 고창읍성, 고인돌 유적, 고창갯벌, 고창황윤석도서관 등 관광지 스물네 곳은 안으로 들어가 눈높이로 걸으며 해설을 들을 수 있습니다. 장소마다 고증과 출처를 붙였습니다.">
+<meta name="description" content="공음면 예전교회에서 길을 떠나 고창을 한 바퀴 도는 입체 순례 지도입니다. 에스겔이 본 네 생물이 맞이하고 동행하며, 관광지 스물네 곳을 눈높이로 걸으며 구경합니다.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="천사와 걷는 고창"><meta property="og:description" content="공음면 예전교회에서 길을 떠나 고창을 한 바퀴 도는 입체 순례 지도입니다. 에스겔이 본 네 생물이 맞이하고 동행하며, 관광지 스물네 곳을 눈높이로 걸으며 구경합니다."><meta property="og:url" content="https://handasam1-ctrl.github.io/gochang-angel/"><meta property="og:image" content="https://handasam1-ctrl.github.io/gochang-angel/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#14110e">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="고창 입체 지도. 끌어서 둘러보고, 두 손가락이나 바퀴로 가까이 봅니다."><div id="labels" aria-hidden="true"></div></main>
+<div id="veil"><p id="veilT" role="status"></p></div>
+
+<section id="intro" aria-labelledby="title">
+ <h1 id="title">천사와 걷는 고창</h1>
+ <p>공음면 예전교회에서 길을 떠나 무장과 해리, 신림과 고수, 성송과 대산을 지나 돌아옵니다. 에스겔이 본 네 생물이 앞서 맞이하고 함께 걷습니다. 천연기념물과 들녘과 바다, 관광지 스물네 곳은 안으로 들어가 눈높이로 구경하실 수 있습니다.</p>
+ <div class="go2"><button id="start" type="button" disabled>길 떠나기</button><button id="start2" type="button" disabled>관광지 구경하기</button></div>
+ <div id="load" role="status"><span id="loadText">여는 중입니다</span><i><b id="loadBar"></b></i></div>
+</section>
+
+<header id="top">
+ <span id="brand">천사와 걷는 고창</span>
+ <button id="tours" type="button" class="ghost gold">관광지 구경하기</button>
+ <button id="sky" type="button" class="ghost"><span class="pre">하늘</span> <span id="skyText">여정 따라 갬</span></button>
+ <button id="info" type="button" class="ghost">고증과 출처</button>
+ <button id="north" type="button" class="ghost ring" aria-label="북쪽을 위로 되돌리기"><span id="needle"><em>북</em></span></button>
+</header>
+
+<div id="lead" aria-hidden="true">앞선 얼굴 <b id="leadText"></b></div>
+
+<article id="card">
+ <h2 id="cName"></h2><p id="cAddr"></p>
+ <div id="cMore"><p id="cBody"></p><p id="cAngel"></p><p id="cVerse"></p></div>
+ <button id="enter" type="button"></button>
+ <button id="fold" type="button" aria-expanded="true" aria-controls="cMore"><span id="foldText">설명 접기</span></button>
+</article>
+
+<nav id="bar" aria-label="여정">
+ <ol id="route"></ol>
+ <div id="ctl">
+  <div class="set">
+   <button id="prev" type="button">이전</button>
+   <button id="play" type="button"><span id="playText">걷기</span></button>
+   <button id="next" type="button">다음</button>
+  </div>
+  <div class="set seg" role="group" aria-label="보는 자리">
+   <button type="button" data-view="follow" aria-pressed="true">동행</button>
+   <button type="button" data-view="near" aria-pressed="false">가까이</button>
+   <button type="button" data-view="over" aria-pressed="false">조감</button>
+  </div>
+ </div>
+</nav>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<section id="vis" aria-label="관광지 구경">
+ <div id="vPins"></div>
+ <header id="vTop"><button id="vOut" type="button" class="ghost">지도로 나가기</button><div><b id="vName"></b><span id="vTag"></span></div><div id="vSea" class="set seg" role="group" aria-label="계절"></div></header>
+ <p id="vHint" role="status"></p>
+ <article id="vCard"><p id="vNo"></p><h2 id="vT"></h2><div id="vMore"><p id="vP"></p><div id="vD"></div></div><button id="vFold" type="button" aria-expanded="true" aria-controls="vMore">설명 접기</button></article>
+ <nav id="vBar" aria-label="관람 차례"><ol id="vList"></ol>
+  <div id="vCtl">
+   <div class="set"><button id="vPrev" type="button">이전</button><button id="vPlay" type="button">멈춤</button><button id="vNext" type="button">다음</button></div>
+   <div class="set seg" role="group" aria-label="구경하는 방법"><button type="button" data-vm="tour" aria-pressed="true">해설 따라 걷기</button><button type="button" data-vm="free" aria-pressed="false">자유롭게 걷기</button><button type="button" data-vm="model" aria-pressed="false">모형으로 보기</button></div>
+   <div class="set"><button id="vVoice" type="button" aria-pressed="false">소리로 듣기</button></div>
+  </div></nav>
+</section>
+
+<dialog id="pick" aria-labelledby="pT"><div class="in"><div class="dh"><h2 id="pT">관광지 구경하기</h2><button id="closePick" type="button" class="ghost">닫기</button></div><p>스물네 곳을 눈높이로 걸으며 구경합니다. 땅의 높낮이와 길은 실제 자료이고, 건물과 나무는 사진과 기록을 보고 빚은 모형입니다.</p><div id="pL"></div></div></dialog>
+
+<dialog id="notes" aria-labelledby="nT">
+ <div class="in">
+ <div class="dh"><h2 id="nT">고증과 출처</h2><button id="closeNotes" type="button" class="ghost">닫기</button></div>
+ <p>확인한 것과 짐작한 것을 나누어 적습니다. 자료끼리 어긋나는 대목은 한쪽을 고르지 않고 함께 적었습니다.</p>
+
+ <h3>땅과 길</h3>
+ <ul>
+  <li>산과 들의 높이는 공개 표고 자료에서 가져왔습니다. 100미터 간격으로 읽었기에 봉우리는 실제보다 조금 낮습니다. 방장산은 743미터인데 자료에서는 727미터, 고산은 528미터인데 503미터로 읽힙니다.</li>
+  <li>기복이 눈에 들어오도록 높이만 2.2배로 키웠습니다. 모형이 서는 자리의 땅은 고르게 다듬었습니다.</li>
+  <li>길은 실제 도로를 따라 이었습니다. 모두 87.5킬로미터이며 여정의 시간은 짧게 줄여 보여 드립니다.</li>
+  <li>여덟 자리는 모두 해당 읍면의 경계 안에 드는지 하나씩 대조했습니다.</li>
+  <li>고창서점마을은 고창읍이 아니라 대산면 지석리에 있습니다.</li>
+  <li>건물과 나무와 사람은 실제 축척보다 크게 세웠고, 그만큼 모형을 길가에서 오백 미터 안팎 비켜 놓았습니다. 순례자가 서는 길 위의 자리가 실제 위치에 가깝습니다. 밭의 나뉨과 나무의 자리는 분위기를 살려 배치한 것입니다.</li>
+ </ul>
+
+ <h3>여정의 자리</h3>
+ <dl>
+  <dt>예전교회</dt><dd>2024년 7월 거리 사진과 항공사진을 보고 길고 낮은 평지붕 벽돌 건물, 서쪽 바깥 계단, 지붕의 태양열 온수판, 둘레의 비닐 온실을 옮겼습니다. 이름판과 십자가의 자리는 사진으로 확인하지 못해 짐작으로 세웠습니다.</dd>
+  <dt>무장읍성</dt><dd>성벽 둘레는 자료에 따라 1,231미터와 1,140미터로 다릅니다. 진무루는 앞면 세 칸의 두 층 누각으로 세웠습니다. <a href="https://encykorea.aks.ac.kr/Article/E0019232" target="_blank" rel="noopener">한국민족문화대백과사전</a>, <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_무장현_관아와_읍성" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a></dd>
+  <dt>책마을해리</dt><dd>학교를 세운 해는 1936년과 1939년, 책마을이 시작된 해는 2012년과 2013년으로 글마다 다릅니다. 나무집 도서관의 생김새는 짐작입니다. <a href="https://www.gochang.go.kr/tour/index.gochang?menuCd=DOM_000000411003006000" target="_blank" rel="noopener">고창군 안내</a>, <a href="https://m.seoul.co.kr/news/2022/01/13/20220113019012" target="_blank" rel="noopener">서울신문</a></dd>
+  <dt>책이있는풍경</dt><dd>주소는 고창군 안내를 따라 입전길 45로 적었으나, 47로 적은 곳도 있습니다. <a href="https://www.gochang.go.kr/tour/index.gochang?menuCd=DOM_000000411003003000" target="_blank" rel="noopener">고창군 안내</a></dd>
+  <dt>고수면</dt><dd>문수사는 면 소재지가 아니라 은사리의 실제 자리에 따로 세웠습니다. 소재지의 건물은 특정 건물을 본뜬 것이 아닙니다. <a href="https://encykorea.aks.ac.kr/Article/E0075184" target="_blank" rel="noopener">한국민족문화대백과사전</a></dd>
+  <dt>성송면</dt><dd>고산의 높이는 527미터와 528미터로 갈립니다. 마을 앞 고인돌은 이 고장을 나타내려고 옮겨 놓은 것입니다. <a href="https://ktriptips.com/kor/tourspot/1595802" target="_blank" rel="noopener">고산 안내</a>, <a href="https://www.jjan.kr/article/20240212580128" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>대산면</dt><dd>수박 농사가 크게 시작된 때를 1974년으로 적은 기사를 따랐습니다. <a href="https://www.jjan.kr/article/20240610580012" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>고창서점마을</dt><dd>여섯 서점의 이름은 고릴라, 넘버나인, 목수의 서점, 맹그로브, 초롱이와 쑥, 세발자전거입니다. 집의 빛깔과 차례는 짐작입니다. <a href="https://www.gochang.go.kr/tour/index.gochang?menuCd=DOM_000000411003002000" target="_blank" rel="noopener">고창군 안내</a>, <a href="https://www.jjan.kr/articleAmp/20251012580154" target="_blank" rel="noopener">전북일보</a></dd>
+ </dl>
+
+ <h3>둘러보는 관광지</h3>
+ <p>지도에서는 높이를 2.2배로 키웠으나, 안으로 들어가 걷는 스물네 곳에서는 땅의 높낮이와 거리를 실제 비례로 두었습니다. 건물과 나무는 사진과 기록을 보고 빚은 모형이며, 천사는 실제 사람보다 크게 세웠습니다.</p>
+ <dl>
+  <dt>삼태마을 왕버들 숲</dt><dd>성송면 하고리의 냇물을 따라 길이 약 팔백 미터로 이어지며, 2025년 9월 25일 천연기념물로 지정되었습니다. 나무 한 그루마다의 자리는 어림입니다. <a href="https://www.inews24.com/view/1913099" target="_blank" rel="noopener">고창군 문화유산 소식</a>, <a href="https://weekly.khan.co.kr/article/202506040600011" target="_blank" rel="noopener">주간경향</a>, <a href="https://www.jjan.kr/articleAmp/20240822580046" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>문수사 단풍나무 숲</dt><dd>숲은 천연기념물이며 대웅전은 2024년 7월 17일 보물이 되었습니다. 절을 세운 해는 644년과 664년으로 갈립니다. <a href="https://encykorea.aks.ac.kr/Article/E0019547" target="_blank" rel="noopener">한국민족문화대백과사전</a>, <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_문수사_대웅전" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a>, <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156624557" target="_blank" rel="noopener">정책 보도 자료</a></dd>
+  <dt>중산리 이팝나무</dt><dd>둘레의 집과 떨기나무는 어림입니다. <a href="https://encykorea.aks.ac.kr/Article/E0003997" target="_blank" rel="noopener">한국민족문화대백과사전</a></dd>
+  <dt>선운사와 동백나무 숲</dt><dd>건물의 윤곽은 지도 자료를 따랐습니다. 대웅보전을 다시 지은 해는 1613년과 1619년으로도 적혀 있습니다. <a href="https://encykorea.aks.ac.kr/Article/E0003982" target="_blank" rel="noopener">한국민족문화대백과사전 동백나무 숲</a>, <a href="https://encykorea.aks.ac.kr/Article/E0028833" target="_blank" rel="noopener">대웅보전</a>, <a href="https://encykorea.aks.ac.kr/Article/E0028835" target="_blank" rel="noopener">만세루</a>, <a href="https://www.seoul.co.kr/news/2017/08/05/20170805016001" target="_blank" rel="noopener">서울신문</a></dd>
+  <dt>장사송과 도솔암 마애불</dt><dd>마애불의 높이는 자료마다 다르게 재었기에 화면의 크기는 어림입니다. <a href="https://encykorea.aks.ac.kr/Article/E0003984" target="_blank" rel="noopener">한국민족문화대백과사전 장사송</a>, <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_선운사_동불암지_마애여래좌상" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a>, <a href="https://encykorea.aks.ac.kr/Article/E0069830" target="_blank" rel="noopener">도솔계곡</a></dd>
+  <dt>삼인리 송악</dt><dd>벼랑의 생김새는 사진을 보고 빚은 어림입니다. <a href="https://encykorea.aks.ac.kr/Article/E0003983" target="_blank" rel="noopener">한국민족문화대백과사전</a></dd>
+  <dt>수동리 팽나무</dt><dd>가지가 뻗은 방향은 어림입니다. <a href="https://encykorea.aks.ac.kr/Article/E0075115" target="_blank" rel="noopener">한국민족문화대백과사전</a>, <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_수동리_팽나무" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a>, <a href="https://www.jjan.kr/articleAmp/20220727580129" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>교촌리 멀구슬나무</dt><dd>줄기 둘레는 4.1미터와 3.6미터로 다르게 적혀 있습니다. <a href="https://encykorea.aks.ac.kr/Article/E0075120" target="_blank" rel="noopener">한국민족문화대백과사전</a>, <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_교촌리_멀구슬나무" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a></dd>
+  <dt>병바위와 두암초당</dt><dd>두 지도가 바위의 자리를 백 미터쯤 다르게 가리킵니다. 명승 번호는 확인하지 못해 적지 않았습니다. <a href="https://www.jjan.kr/articleAmp/20211124744790" target="_blank" rel="noopener">전북일보</a>, <a href="https://www.ytn.co.kr/_ln/0106_202109081543182331" target="_blank" rel="noopener">명승 지정 보도</a></dd>
+  <dt>운곡 람사르 습지</dt><dd>국제 협약에 오른 해는 2011년과 2006년으로 적은 글이 함께 있습니다. <a href="https://www.ktriptips.com/kor/tourspot/2720432" target="_blank" rel="noopener">관광 안내</a>, <a href="https://www.wikitree.co.kr/articles/1081967" target="_blank" rel="noopener">생물권보전지역 소개</a></dd>
+  <dt>고창갯벌과 하전마을</dt><dd>2021년 세계자연유산에 올랐습니다. 하전 갯벌의 넓이는 1,200헥타르와 170헥타르로 적혀 있어 기준이 다른 것으로 보입니다. <a href="https://www.wikitree.co.kr/articles/673494" target="_blank" rel="noopener">세계자연유산 등재 소식</a>, <a href="https://www.ktriptips.com/kor/tourspot/128319" target="_blank" rel="noopener">하전마을 안내</a></dd>
+  <dt>학원농장 청보리밭</dt><dd>밭의 넓이는 십만 평에서 삼십만 평까지 글마다 다릅니다. 경관농업특구로 지정되었다는 기록은 확인하지 못했습니다. <a href="https://www.fnnews.com/news/202404121118307260" target="_blank" rel="noopener">파이낸셜뉴스</a>, <a href="https://www.jjan.kr/article/20250412580020" target="_blank" rel="noopener">전북일보 2025년 축제</a>, <a href="https://www.jjan.kr/articleAmp/20190812685186" target="_blank" rel="noopener">전북일보 해바라기와 메밀</a></dd>
+  <dt>상하농원</dt><dd>건물과 목장의 자리는 사진과 안내 글을 보고 어림했습니다. <a href="https://biz.newdaily.co.kr/site/data/html/2016/04/22/2016042210018.html" target="_blank" rel="noopener">개장 보도</a>, <a href="https://www.hankyung.com/article/202609017560i" target="_blank" rel="noopener">한국경제</a></dd>
+  <dt>구시포와 동호 해수욕장</dt><dd>모래밭의 길이는 글마다 다르며, 물높이와 솔숲의 폭은 어림입니다. <a href="https://www.jjan.kr/articleAmp/20240710580024" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>무장읍성과 고창읍성</dt><dd>고창읍성의 굽이와 전각의 자리는 지도 자료의 윤곽을 따랐고, 무장읍성의 객사와 동헌 자리는 안내 자료를 보고 어림했습니다. <a href="https://encykorea.aks.ac.kr/Article/E0003993" target="_blank" rel="noopener">한국민족문화대백과사전 고창읍성</a>, <a href="https://encykorea.aks.ac.kr/Article/E0019232" target="_blank" rel="noopener">무장읍성</a></dd>
+  <dt>고창 고인돌 유적</dt><dd>무리가 모인 자리와 산책길은 지도 자료를, 고인돌 하나하나의 자리는 어림을 따랐습니다. <a href="https://encykorea.aks.ac.kr/Article/E0003999" target="_blank" rel="noopener">한국민족문화대백과사전</a>, <a href="https://www.gochang.go.kr/tour/index.gochang?menuCd=DOM_000000410002002000" target="_blank" rel="noopener">고인돌박물관 안내</a>, <a href="https://www.jjan.kr/articleAmp/20190408670000" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>무장 동학농민혁명 기포지</dt><dd>떨쳐 일어난 날짜는 자료에 따라 며칠씩 다릅니다. 비석과 소나무의 자리는 어림입니다. <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/고창_무장_동학농민혁명_기포지" target="_blank" rel="noopener">디지털 인문 문화유산 해설</a>, <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156505782" target="_blank" rel="noopener">사적 지정 보도 자료</a>, <a href="https://www.jjan.kr/articleAmp/20240617580110" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>고창서점마을</dt><dd>아홉 채의 자리는 항공사진을 따랐고, 어느 집이 어느 책방인지는 확인하지 못했습니다. <a href="https://www.wikitree.co.kr/articles/1133109" target="_blank" rel="noopener">마을 소개</a>, <a href="https://www.jjan.kr/articleAmp/20250706580029" target="_blank" rel="noopener">전북일보</a></dd>
+  <dt>고창황윤석도서관</dt><dd>건물 안팎은 <a href="https://handasam1-ctrl.github.io/gochang-3d/" target="_blank" rel="noopener">고창읍 입체 관광지도</a>의 모형을 옮겨 왔습니다. 가구와 안내판에는 이해를 돕고자 꾸민 것이 있고, 둘레는 실제 읍내보다 비어 보입니다. <a href="https://www.wikitree.co.kr/articles/1148246" target="_blank" rel="noopener">목재공간대전 수상 소식</a>, <a href="https://encykorea.aks.ac.kr/Article/E0045728" target="_blank" rel="noopener">한국민족문화대백과사전 이재난고</a>, <a href="https://seoul.co.kr/news/plan/sentence-travel/2026/06/19/20260619014001" target="_blank" rel="noopener">서울신문</a></dd>
+ </dl>
+
+ <h3>에스겔의 네 생물</h3>
+ <ul>
+  <li>본문을 풀어 적었으며 그대로 옮긴 인용은 아닙니다. 장과 절을 함께 적었으니 개역개정판과 대조해 보시기 바랍니다.</li>
+  <li>에스겔은 이들을 네 생물이라 부르고, 10장 20절에서 그룹이었음을 알아봅니다. 흔히 말하는 천사와는 엄밀히 구별됩니다. 이 순례에서는 널리 쓰는 말을 따라 천사라 불렀습니다.</li>
+  <li>사자는 생물의 오른쪽, 소는 왼쪽에 두었습니다. 독수리의 자리는 본문에 없어, 바탕으로 삼은 그림처럼 위에 두었습니다.</li>
+  <li>날개 넷 가운데 둘은 위로 펴고 둘은 몸을 가립니다. 바퀴는 생물 곁에 하나씩이며, 안팎으로 겹치고 둘레에 눈이 가득합니다.</li>
+  <li>생물이 순례자를 맞이하고 동행한다는 이야기는 본문에 없는 이 작품의 풀이입니다. 다만 돌이키지 않고 곧게 간다는 대목은 움직임에 그대로 지켰습니다.</li>
+  <li>나머지 세 생물은 선운산, 방장산, 고산 위에 두었습니다. 이 또한 작품의 풀이입니다.</li>
+ </ul>
+
+ <h3>바탕 자료</h3>
+ <p>길과 물길은 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">오픈스트리트맵 기여자</a>, 높이는 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">공개 지형 표고 자료</a>, 읍면 경계는 <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">대한민국 행정동 경계 자료</a>에서 가져왔습니다. 자리와 건물의 모양은 <a href="https://map.kakao.com" target="_blank" rel="noopener">카카오맵</a>의 항공사진과 거리 사진으로 확인했습니다. 본문은 <a href="https://en.wikisource.org/wiki/Bible_(American_Standard)/Ezekiel" target="_blank" rel="noopener">공개된 옛 영역본 에스겔서</a>와 대조했습니다.</p>
+ </div>
+</dialog>
+
+<script src="three.min.js"></script><script src="data.js"></script><script src="stage.js"></script><script src="creature.js"></script><script src="world.js"></script><script src="kit.js"></script><script src="sites-data.js"></script><script src="visit.js"></script><script src="sites1.js"></script><script src="sites2.js"></script>
+<script src="library.js"></script><script src="sites3.js"></script><script src="app.js"></script>
+</body>
+</html>
