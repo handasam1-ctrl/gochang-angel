@@ -8,9 +8,9 @@ const mob=Math.min(innerWidth,innerHeight)<600||(navigator.maxTouchPoints>2&&inn
 const noise=`float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<${mob?4:6};i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+17.1;a*=.5;}return s;}`;
-const sky={uT:{value:0},uStorm:{value:1},uFlash:{value:0},uFD:{value:new T.Vector3(0,.3,-1)},uBow:{value:.05},uO:{value:new T.Vector3(.05,.36,-1).normalize()},uGl:{value:1},uDusk:{value:0}};
+const sky={uT:{value:0},uStorm:{value:1},uFlash:{value:0},uFD:{value:new T.Vector3(0,.3,-1)},uBow:{value:.05},uO:{value:new T.Vector3(.05,.36,-1).normalize()},uGl:{value:1},uDusk:{value:0},uRing:{value:1}};
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:sky,vertexShader:`varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,
-fragmentShader:`varying vec3 vD;uniform float uT,uStorm,uFlash;uniform vec3 uFD;uniform float uBow,uGl,uDusk;uniform vec3 uO;${noise}
+fragmentShader:`varying vec3 vD;uniform float uT,uStorm,uFlash;uniform vec3 uFD;uniform float uBow,uGl,uDusk,uRing;uniform vec3 uO;${noise}
 vec3 spec(float t){return clamp(vec3(1.5-abs(4.*t-.5)*1.3,1.5-abs(4.*t-1.9)*1.1,1.5-abs(4.*t-3.2)*1.2),0.,1.);}
 void main(){vec3 d=normalize(vD);float h=max(d.y,0.);
  vec3 O=uO,OR=normalize(vec3(-O.z,0.,O.x)),OU=cross(OR,O);float ang=acos(clamp(dot(d,O),-1.,1.));
@@ -28,6 +28,9 @@ void main(){vec3 d=normalize(vD);float h=max(d.y,0.);
  vec3 crys=vec3(.40,.54,.80)*(.30+1.5*fac);
  c=mix(c,crys,open*.78*uGl);c+=ray*vec3(.62,.62,.70)*mix(.30,.34,uStorm)*uGl*(1.-uDusk*.85);
  c=mix(c,c*vec3(1.12,.80,.70)+exp(-ang*1.5)*vec3(.26,.085,.0),uDusk);c+=exp(-ang*ang*mix(150.,1100.,uDusk))*mix(vec3(2.5,2.9,3.9),vec3(5.5,2.5,.75),uDusk)+exp(-ang*8.5)*mix(vec3(.42,.46,.60),vec3(1.25,.50,.12),uDusk)*uGl;
+ /* 빛 둘레를 감싼 불의 고리: 에스겔 1장 27절 */
+ if(uRing>.01&&ang<.42){vec2 cq=normalize(vec2(dot(d,OR),dot(d,OU))+1e-5);float fr=0.;for(int i=0;i<2;i++){float k=float(i),r0=.262-.075*k,q=(ang-r0-.004*sin(uT*.6+k*2.))/(.060-.018*k);vec2 s1=cq*(9.+3.*k);float ln=vn(s1*1.7+vec2(uT*.5,-uT*.35))*.6+vn(s1*4.3-vec2(uT*.9,uT*.7))*.4;fr+=(smoothstep(-.12,.05,q)*exp(-max(q,0.)*(1.2+11.*(1.-ln)))*smoothstep(1.,.35,q)*(.10+1.9*ln*ln)+.22*exp(-q*q*90.))*(1.-.35*k);}
+  c+=mix(vec3(.80,.20,.025),vec3(1.35,.66,.22),clamp(fr*.8,0.,1.))*fr*uRing*mix(.20,.80,uStorm)*(.75+.25*vn(cq*2.+uT*.3));}
  float t=(ang-.40)/.085;float rb=smoothstep(0.,.16,t)*smoothstep(1.,.84,t);c+=spec(clamp(1.-t,0.,1.))*rb*uBow;
  c+=uFlash*exp(-pow(acos(clamp(dot(d,normalize(uFD)),-1.,1.))*2.0,2.))*(.35+n2*1.6)*vec3(1.0,1.05,1.35);
  vec3 fogc=mix(vec3(.56,.40,.27),vec3(.135,.112,.105),uStorm);c=mix(fogc,c,smoothstep(-.03,.13,d.y));
@@ -69,7 +72,7 @@ function init(el){
   sun.color.setRGB(1,m(.80,.80),m(.60,.56));sun.intensity=m(1.65,2.45);hemi.intensity=m(.42,.80);key.intensity=m(.62,.6);fi.uniforms.x.value=m(1.12,.98);
   sun.target.position.copy(f);sun.position.set(f.x-26,f.y+34,f.z-22);key.target.position.copy(f);key.position.set(f.x+m(14,20),f.y+16,f.z+34)};
  /* 관람 장면: 같은 하늘과 마무리를 쓰되 빛과 눈은 따로 둠 */
- const mk=()=>{const sc=new T.Scene(),cm=new T.PerspectiveCamera(60,1,.14,9000),d=new T.Mesh(dome.geometry,dome.material);d.frustumCulled=false;d.renderOrder=-10;sc.add(d);sc.fog=new T.FogExp2(0,.001);fogColor(0,sc.fog.color);const hm=new T.HemisphereLight('#aebbd4','#7d6648',.86),s=new T.DirectionalLight('#ffe0b4',2.02);s.castShadow=true;s.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);s.shadow.bias=-.0007;s.shadow.normalBias=.06;Object.assign(s.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:10,far:330});sc.add(hm,s,s.target);return{scene:sc,cam:cm,hemi:hm,sun:s}},use=o=>{act=o||{scene,cam};if(!o){sky.uO.value.set(.05,.36,-1).normalize();sky.uGl.value=1;sky.uDusk.value=0}fi.uniforms.x.value=o?1.02:1.12;size()};
+ const mk=()=>{const sc=new T.Scene(),cm=new T.PerspectiveCamera(60,1,.14,9000),d=new T.Mesh(dome.geometry,dome.material);d.frustumCulled=false;d.renderOrder=-10;sc.add(d);sc.fog=new T.FogExp2(0,.001);fogColor(0,sc.fog.color);const hm=new T.HemisphereLight('#aebbd4','#7d6648',.86),s=new T.DirectionalLight('#ffe0b4',2.02);s.castShadow=true;s.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);s.shadow.bias=-.0007;s.shadow.normalBias=.06;Object.assign(s.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:10,far:330});sc.add(hm,s,s.target);return{scene:sc,cam:cm,hemi:hm,sun:s}},use=o=>{act=o||{scene,cam};if(!o){sky.uO.value.set(.05,.36,-1).normalize();sky.uGl.value=1;sky.uDusk.value=0}sky.uRing.value=o?0:1;fi.uniforms.x.value=o?1.02:1.12;size()};
  new ResizeObserver(size).observe(el);size();
  return{r,scene,cam,env,sun,hemi,key,render,size,quality,light,A,sky,fin:fi,mk,use}}
 return{init,mob,calm,noise,sky}})();

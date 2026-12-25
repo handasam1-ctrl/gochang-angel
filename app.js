@@ -39,7 +39,7 @@ async function main(){
  TM.w=performance.now()-T0;load('길을 잇는 중입니다',.94);await tick();
  const S=World.STOPS,LG=World.legs,H=World.H,P=pilgrim();scene.add(P.g);
  const C=Creature.make(false);C.g.scale.setScalar(.88);scene.add(C.g);
- const far=['seonun','bangjang','gosan'].map((k,i)=>{const[x,z]=World.pt(k),c=Creature.make(true);c.g.position.set(x,H(x,z)+5,z);c.g.scale.setScalar(1.9);scene.add(c.g);c.t=i;return c});
+ const far=['seonun','bangjang','gosan'].map((k,i)=>{const[x,z]=World.pt(k),c=Creature.make(true);c.g.position.set(x,H(x,z)+.1,z);c.g.scale.setScalar(1.7);scene.add(c.g);c.t=i;return c});
 
  /* 생물 아래의 불과 구름, 비 */
  const uE={uT:Creature.uT,uP:{value:1}},eg=new T.BufferGeometry();{const N=mob?70:150,a=[],b=[];for(let i=0;i<N;i++){const t=Math.random()*6.28,r=Math.random()**.5*2.3;a.push(sin(t)*r,0,cos(t)*r*.8);b.push(Math.random(),.4+Math.random())}eg.setAttribute('position',new T.Float32BufferAttribute(a,3));eg.setAttribute('q',new T.Float32BufferAttribute(b,2))}
@@ -58,7 +58,7 @@ async function main(){
  /* 상태 */
  let at=0,mode='intro',t=0,play=false,s=0,rise=0,view='follow',sky=0,storm=1,skyN=.0,ph=0,lead='',big=1;
  const U={yaw:0,pitch:0,z:1,px:0,pz:0},A=new T.Vector3(S[0].ax,0,S[0].az),Vv=new T.Vector3(),F={x:0,y:0,z:0,yaw:0,pitch:.1,d:22},pp={x:S[0].x,z:S[0].z,y:0,a:PI};let first=true;
- const stop=i=>S[i%8],hov=(x,z)=>{let h=-9;for(const[a,b]of[[0,0],[2.6,0],[-2.6,0],[0,2.2],[0,-2.2],[3.8,1.4]])h=max(h,H(x+a,z+b));return h};
+ const stop=i=>S[i%8],hov=(x,z)=>{let h=-9;for(const[a,b]of[[0,0],[2.6,0],[-2.6,0],[0,2.2],[0,-2.2],[4.9,2.0]])h=max(h,H(x+a,z+b));return h},foot=(x,z)=>max(H(x,z),H(x+.6,z),H(x-.6,z),H(x,z+.3))+.02;
  /* 산이 눈길을 막지 않도록 필요한 만큼 고개를 듦 */
  const need=(x,y,z,yaw,d)=>{let m=-.2;for(let r=5;r<=d+1;r+=1.7)m=max(m,Math.asin(clamp((H(x+sin(yaw)*r,z+cos(yaw)*r)+1.3-y)/r,-1,.97)));return m};
  const VW=S.map(q=>{let b=[1e9,0,.2];const x=q.mx*.40+q.ax*.42+q.x*.18,z=q.mz*.35+q.az*.25+q.z*.40,y=q.y+3.3;for(const w of[.05,-.2,.3,-.45,.55,-.7,.8]){const p=max(.205,need(x,y,z,w,25)),c=abs(w)*.55+(p-.205)*1.5;if(c<b[0])b=[c,w,p]}return b});let nd=0;
@@ -107,9 +107,9 @@ async function main(){
   else{const a=stop(at);pp.x=a.x;pp.z=a.z;ax=a.ax;az=a.az;face=Math.atan2(ax-a.x,az-a.z);C.gr=1}
   let da=((face-pp.a+PI)%(2*PI)+2*PI)%(2*PI)-PI;pp.a+=da*(first?1:1-exp(-dt*6));pp.y=H(pp.x,pp.z)+.06;P.g.position.set(pp.x,pp.y,pp.z);P.g.rotation.y=pp.a;P.set(mode==='intro'?0:rise,ph*9,walk);
   // 생물: 자리를 옮길 뿐 몸은 돌리지 않음
-  const k=first?1:1-exp(-dt*2.6),ox=A.x,oz=A.z,ty=hov(ax,az)+1.0+walk*1.3;A.x+=(ax-A.x)*k;A.z+=(az-A.z)*k;A.y+=(ty-A.y)*(first?1:1-exp(-dt*1.8));A.y=max(A.y,hov(A.x,A.z)+.25);if(dt>0&&!first){Vv.x+=((A.x-ox)/dt-Vv.x)*min(1,dt*4);Vv.z+=((A.z-oz)/dt-Vv.z)*min(1,dt*4)}else Vv.set(0,0,0);
-  const sp=hypot(Vv.x,Vv.z);big+=((view==='over'?3.0:1)-big)*(first?1:1-exp(-dt*2.4));C.g.position.copy(A);C.g.scale.setScalar(.88*big);C.update(dt,{v:clamp(sp/11),greet:C.gr,scroll:mode==='stop'&&TX[at].sc?1:0,vx:Vv.x*.28,vz:Vv.z*.28});
-  for(const c of far){const g=c.g.position,vis=view==='over'||hypot(g.x-F.x,g.z-F.z)<150;c.g.visible=vis;if(vis)c.update(dt,{v:.12,greet:.3})}fire.intensity=(1.2+.35*sin(ph*7.3)*sin(ph*3.1))*(.55+.45*storm);
+  const k=first?1:1-exp(-dt*2.6),ox=A.x,oz=A.z,up=C.open,ty=mix(foot(ax,az),hov(ax,az)+1.6+walk*1.1,up);A.x+=(ax-A.x)*k;A.z+=(az-A.z)*k;A.y+=(ty-A.y)*(first?1:1-exp(-dt*1.8));A.y=max(A.y,mix(foot(A.x,A.z),hov(A.x,A.z)+.25,up));if(dt>0&&!first){Vv.x+=((A.x-ox)/dt-Vv.x)*min(1,dt*4);Vv.z+=((A.z-oz)/dt-Vv.z)*min(1,dt*4)}else Vv.set(0,0,0);
+  const sp=hypot(Vv.x,Vv.z);big+=((view==='over'?3.0:1)-big)*(first?1:1-exp(-dt*2.4));C.g.position.copy(A);C.g.rotation.y=0;C.g.scale.setScalar(.88*big);const fly=mode==='walk'?play||sp>1.2:sp>(C.fl?.9:1.8);C.fl=fly;if(first)C.fold(fly?0:1);const wh=.88*big;C.update(dt,{v:clamp(sp/11),fly,wy:(H(A.x+5.6*wh,A.z+2.3*wh)-A.y)/wh*(1-up),greet:C.gr,scroll:mode==='stop'&&TX[at].sc?1:0,vx:Vv.x*.28,vz:Vv.z*.28});
+  for(const c of far){const g=c.g.position,vis=view==='over'||hypot(g.x-F.x,g.z-F.z)<150;c.g.visible=vis;if(vis)c.update(dt,{v:0,greet:.3})}fire.intensity=(1.2+.35*sin(ph*7.3)*sin(ph*3.1))*(.55+.45*storm);
   const nl=sp<2.2?'':abs(Vv.x)>abs(Vv.z)?(Vv.x>0?'동쪽, 소의 얼굴':'서쪽, 사자의 얼굴'):(Vv.z>0?'남쪽, 사람의 얼굴':'북쪽, 독수리의 얼굴');if(nl!==lead){lead=nl;put('#leadText',nl);$('#lead').classList.toggle('on',!!nl)}
   // 하늘
   const p=mode==='walk'?clamp(t/dur(at)):0,jt=mode==='intro'?1:mix(TX[at].st,TX[min(8,at+1)].st,p),want=sky===1?1:sky===2?0:jt;storm+=(want-storm)*(first?1:1-exp(-dt*.9));Stage.sky.uT.value+=dt;Creature.uT.value+=dt;Creature.uGust.value=.35+storm*.6;
@@ -120,24 +120,24 @@ async function main(){
   // 눈길
   const asp=cam.aspect,por=asp<1?clamp(1/asp,1,2.1):1,w=el.clientWidth;let c;const q=stop(at);
   if(view==='over')c={x:6+U.px,y:0,z:(asp<1?12:11)+U.pz,yaw:0,pitch:1.04,d:asp<1?255/asp*1.42:max(390,390*1.55/asp)};
-  else if(view==='near')c={x:A.x+.7,y:A.y+4.3,z:A.z,yaw:.22,pitch:.03,d:asp<1?19:14.5};
-  else if(mode==='intro')c={x:q.x+(asp<1?1.5:.6),y:q.y+(asp<1?4.0:3.7),z:q.z-3,yaw:-.02,pitch:.035,d:asp<1?30:20};
-  else if(mode==='stop'){const sw=calm?0:sin(t*.12)*.05;c={x:q.mx*.40+q.ax*.42+q.x*.18,y:q.y+3.3,z:q.mz*.35+q.az*.25+q.z*.40,yaw:VW[at%8][1]+sw,pitch:at===8?.07:VW[at%8][2],d:24*(asp<1?mix(1,por,.72):1)}}
-  else c={x:mix(pp.x,A.x,.55),y:mix(pp.y,A.y,.5)+2.5,z:mix(pp.z,A.z,.5),yaw:clamp(-Vv.x*.045,-.55,.55),pitch:.27,d:26*(asp<1?mix(1,por,.5):1)};
+  else if(view==='near')c={x:A.x+(asp<1?1.0:1.5),y:A.y+(asp<1?6.6:7.0),z:A.z,yaw:.12,pitch:-.02,d:asp<1?23:16};
+  else if(mode==='intro')c={x:q.x+(asp<1?3.2:1.6),y:q.y+(asp<1?4.8:4.5),z:q.z-3,yaw:-.02,pitch:.035,d:asp<1?39:24};
+  else if(mode==='stop'){const sw=calm?0:sin(t*.12)*.05;c={x:q.mx*.34+q.ax*.52+q.x*.14+(asp<1?1.6:.6),y:q.y+(asp<1?4.9:4.2),z:q.mz*.35+q.az*.25+q.z*.40,yaw:VW[at%8][1]+sw,pitch:at===8?.07:VW[at%8][2],d:28*(asp<1?mix(1,por,.72):1)}}
+  else c={x:mix(pp.x,A.x,.55),y:mix(pp.y,A.y,.5)+3.6,z:mix(pp.z,A.z,.5),yaw:clamp(-Vv.x*.045,-.55,.55),pitch:.27,d:31*(asp<1?mix(1,por,.5):1)};
   const kc=first?1:1-exp(-dt*(mode==='walk'?2.4:1.5));for(const o in F)F[o]+=(c[o]-F[o])*kc;
   const yaw=F.yaw+U.yaw,d=F.d*U.z,ne=view==='over'?-.2:need(F.x,F.y,F.z,yaw,d);nd+=(ne-nd)*(first?1:1-exp(-dt*4));const pi=clamp(max(F.pitch+U.pitch,min(nd,1.25)),-.12,1.5);cam.position.set(F.x+sin(yaw)*cos(pi)*d,F.y+sin(pi)*d,F.z+cos(yaw)*cos(pi)*d);cam.position.y=max(cam.position.y,H(cam.position.x,cam.position.z)+.75);cam.lookAt(F.x,F.y,F.z);
   cam.near=view==='over'?4:.3;const cw=el.clientWidth,ch=el.clientHeight,on=mode!=='intro',wide=cw>=900;const sx=on&&wide?-min(190,cw*.13):!on&&wide?-cw*.17:0,sy=wide?(on?ch*(view==='over'?.085:.015):0):on?(card.classList.contains('shut')?40:card.offsetHeight*.42):ch*.17;F2.x+=(sx-F2.x)*kc;F2.y+=(sy-F2.y)*kc;cam.setViewOffset(cw,ch,F2.x,F2.y,cw,ch);
   $('#needle').style.transform=`rotate(${yaw}rad)`;scene.fog.density+=((view==='over'?.24/max(240,F.d):mix(.0052,.0074,storm))-scene.fog.density)*kc;uE.uP.value=el.height/900/ (view==='over'?1:1);
   v3.set(mix(pp.x,A.x,.5),mix(pp.y,A.y,.5),mix(pp.z,A.z,.5));if(mode!=='walk')v3.set(mix(q.mx,A.x,.5),q.y,mix(q.mz,A.z,.5));st.light(storm,v3);uR.uC.value.copy(cam.position);first=false}
  const F2={x:0,y:0};
- function labels(){const w=el.clientWidth,h=el.clientHeight,used=[];const cd=cam.position.distanceTo(A);v3.set(A.x,A.y+5,A.z).project(cam);const cX=(v3.x*.5+.5)*w,cY=(-v3.y*.5+.5)*h,cR=view==='over'?0:h/(2*Math.tan(cam.fov*PI/360))/cd;LB.forEach((l,i)=>{v3.copy(l.p);const d=v3.distanceTo(cam.position);v3.project(cam);const X=(v3.x*.5+.5)*w,Y=(-v3.y*.5+.5)*h;let o=mode!=='intro'&&v3.z<1&&X>-60&&X<w+60&&Y>50&&Y<h-20?1:0;if(view!=='over'){o*=l.c==='st'?1-sst(70,120,d):1-sst(45,95,d);if(view==='near')o*=.0;if(l.c==='st'&&i===at%8&&mode==='stop'||d>cd-4&&X>cX-cR*7&&X<cX+cR*7.5&&Y>cY-cR*6&&Y<cY+cR*5.5)o=0}else if(w<700&&l.c==='mn')o=0;
+ function labels(){const w=el.clientWidth,h=el.clientHeight,used=[];const cd=cam.position.distanceTo(A);v3.set(A.x,A.y+5,A.z).project(cam);const cX=(v3.x*.5+.5)*w,cY=(-v3.y*.5+.5)*h,cR=view==='over'?0:h/(2*Math.tan(cam.fov*PI/360))/cd;LB.forEach((l,i)=>{v3.copy(l.p);const d=v3.distanceTo(cam.position);v3.project(cam);const X=(v3.x*.5+.5)*w,Y=(-v3.y*.5+.5)*h;let o=mode!=='intro'&&v3.z<1&&X>-60&&X<w+60&&Y>50&&Y<h-20?1:0;if(view!=='over'){o*=l.c==='st'?1-sst(70,120,d):1-sst(45,95,d);if(view==='near')o*=.0;if(l.c==='st'&&i===at%8&&mode==='stop'||d>cd-4&&X>cX-cR*7&&X<cX+cR*9&&Y>cY-cR*7&&Y<cY+cR*5.5)o=0}else if(w<700&&l.c==='mn')o=0;
    if(o>.05){const bw=l.d.offsetWidth/2+4,bh=20;if(used.some(u=>abs(u[0]-X)<u[2]+bw&&abs(u[1]-Y)<u[3]+bh))o=0;else used.push([X,Y,bw,bh])}l.d.style.opacity=o;l.d.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-100%)`})}
 
  let last=0,slow=0,cnt=0,Q=1,acc=0,ready=1e12;const frame=n=>{requestAnimationFrame(frame);if(document.hidden)return;const raw=(n-last)/1000;last=n;const dt=min(.05,max(.001,raw));
   if(calm){acc+=raw;if(acc<.09&&!pt.size&&!dirty)return;acc=0}if(Visit.on)Visit.step(calm?.05:dt);else{step(calm?(first?.001:.05):dt);labels()}st.render();
-  if(raw<.5&&n-ready>3500){slow+=raw;if(++cnt===30){const m=slow/30;if(m>.044&&Q>.64){Q=max(.64,Q*(m>.07?.8:.9));st.quality(Q)}cnt=0;slow=0}}};let dirty=false;
+  if(raw<.5&&n-ready>3500){slow+=raw;if(++cnt===30){const m=slow/30;if(m>.033&&Q>.64){Q=max(.64,Q*(m>.07?.8:.9));st.quality(Q)}cnt=0;slow=0}}};let dirty=false;
  // 움직임을 줄인 화면에서는 날갯짓과 흔들림을 멈춤
- if(calm){const up=C.update;C.update=(d,o)=>up(d*.25,{...o,v:0,vx:0,vz:0})}
+ if(calm){const up=C.update;C.update=(d,o)=>up(d*.25,{...o,v:0,vx:0,vz:0,still:1})}
  step(.001);first=true;st.render();load('다 되었습니다',1);await tick();document.body.classList.add('ready');$('#start').disabled=$('#start2').disabled=false;$('#start').focus({preventScroll:true});requestAnimationFrame(n=>{last=n;ready=n;frame(n)});
  TM.a=performance.now()-T0;window.__walk={TM,get state(){return{at,mode,t,play,storm,Q,view,s,A:A.toArray(),lead}},jump,setView,go(i,f){at=i;mode='walk';play=true;t=dur(i)*f;first=true;show();btn()},sim(sec){for(let i=0;i<sec*20;i++)step(.05)},g:C.g,run(sec){for(let i=0;i<sec*20;i++)step(.05);labels();st.render()},begin,visit,C,sky(n){sky=n},st,U,W}}
 main().catch(e=>{console.error(e);load('여는 중에 문제가 생겼습니다. 새로 고쳐 주십시오.',0)});
