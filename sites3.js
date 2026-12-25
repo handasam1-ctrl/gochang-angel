@@ -142,7 +142,15 @@ SITES.push({id:'hajeon',n:'고창갯벌 하전',m:'고창갯벌',ms:'세계자�
 /* ── 고창황윤석도서관: 이미 지어 둔 모형을 들여와 안까지 걸음 ── */
 {const OX=-17,OZ=-3.6,Y0=55.5,FY=[-5.4,0,4],I=(x,z)=>[x+OX,z+OZ],AN=[[-6.5,20.6],[4.6,8.4,-.2],[17,9.6,.2],[19.6,18.35,1.0],[39.5,15.6,.4],[54.5,15.4,.2],[28.0,1.6,-.5],[50.4,10.9,-.5],[67.4,14.3,1.5],[63.6,7.4,-.75],[33,14,.8],[70.5,14.2,.6]];let raw=null;
 const st=LIB.t.ST.map((s,i)=>({n:s.n,f:s.f,p:I(...s.p),l:[s.l[0]+OX,Y0+s.l[1],s.l[2]+OZ,1],a:[...I(AN[i][0],AN[i][1]),AN[i][2]||0],af:i===3||i===6||i===8,ap:i===5?[36,13.4]:undefined,t:s.t,d:s.d.map(d=>[d[0],d[2],[d[1][0]+OX,Y0+d[1][1],d[1][2]+OZ,1],d[3]&&typeof d[3]==='number'?d[3]:undefined])}));
-SITES.push({id:'lib',n:'고창황윤석도서관',m:'황윤석도서관',ms:'나무 지붕 아래 책의 산',mh:3.2,g:SG[3],k:'고창읍, 안까지 걸어 보는 긴 나무 지붕의 도서관',a:'고창군 고창읍 중앙로 340',R:150,step:2,fields:0,leaf:SPR,grass:0,far:0,tone:['#8e9468','#9b9a7c','#7f8a52'],lawn:'#84903f',roadC:'#8f8b82',c:[29,6],md:118,my:.35,mp:.6,as:.235,vmax:3.6,lux:1.75,hemi:1.0,sun:[-.42,.72,.62],near:7,
+/* 실내의 기둥과 서가 사이에서 네 얼굴을 함께 보는 관람 자리. */
+Object.assign(st[2],{aw:[-4.4,1.8]});
+Object.assign(st[3],{p:[.2,5],l:[.2,58.4,12.4,1],aw:[-.8,9.1],ap:[-.2,8.5],af:false});
+Object.assign(st[4],{ap:[23.3,9.4],lp:[23.3,59,9.4,1]});
+Object.assign(st[5],{aw:[33.9,12.6],ap:[33.3,13.5]});
+Object.assign(st[7],{aw:[34.5,8],ap:[34.5,8],lp:[36,52.3,8,1]});
+Object.assign(st[9],{ap:[48.5,.5]});
+Object.assign(st[10],{aw:[21.3,6.7],ap:[19.2,6.3]});
+SITES.push({id:'lib',n:'고창황윤석도서관',m:'황윤석도서관',ms:'나무 지붕 아래 책의 산',mh:3.2,g:SG[3],k:'고창읍, 안까지 걸어 보는 긴 나무 지붕의 도서관',a:'고창군 고창읍 중앙로 340',R:150,step:2,fields:0,leaf:SPR,grass:0,far:0,tone:['#8e9468','#9b9a7c','#7f8a52'],lawn:'#84903f',roadC:'#8f8b82',c:[29,6],md:118,my:.35,mp:.6,as:.19,vmax:3.6,lux:1.75,hemi:1.0,sun:[-.42,.72,.62],near:7,
  layers:['지붕까지','2층','1층','지하'],layer(c,i){const v=[['shell','roof','f1','f2','b1'],['shell','f1','f2','b1'],['shell','f1','b1'],['b1']][i];for(const q in raw.LY)if(q!=='out')raw.LY[q].g3.visible=v.includes(q)},
  h:(x,z,h)=>{const u=x-OX,w=z-OZ,q=ss(150,118,max(abs(x),abs(z))),hi=Y0+3.95,lo=Y0-.06;let t;if(u<2.2)t=lo+(hi-lo)*ss(-3,-9,w);else if(u<92)t=w<0?hi:lo;else t=w<17?hi:lo+0;return h*(1-q)+t*q},cut:(x0,z0,x1,z1)=>x0>=-16.1&&x1<=74.1&&z0>=-4.1&&z1<=14.1,
  stops:st,x:'이 도서관의 안팎은 고창읍 입체 관광지도의 모형을 그대로 옮겨 왔습니다. 가구와 안내판에는 이해를 돕고자 꾸민 것이 있습니다. 둘레에는 지도 자료에 윤곽이 있는 큰 건물만 세워, 실제 읍내보다 훨씬 비어 보입니다.',
