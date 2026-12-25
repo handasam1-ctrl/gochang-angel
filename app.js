@@ -38,8 +38,8 @@ async function main(){
  TM.c=performance.now()-T0;load('고창의 산과 들을 펴는 중입니다',.45);await tick();let n=0;const W=await World.build(scene,env,async()=>{load('고창의 산과 들을 펴는 중입니다',.45+.45*min(1,++n/14));await tick()});
  TM.w=performance.now()-T0;load('길을 잇는 중입니다',.94);await tick();
  const S=World.STOPS,LG=World.legs,H=World.H,P=pilgrim();scene.add(P.g);
- const C=Creature.make(false);C.g.scale.setScalar(.88);scene.add(C.g);
- const far=['seonun','bangjang','gosan'].map((k,i)=>{const[x,z]=World.pt(k),c=Creature.make(true);c.g.position.set(x,H(x,z)+.1,z);c.g.scale.setScalar(1.7);scene.add(c.g);c.t=i;return c});
+ const C=Creature.make(false);C.g.scale.setScalar(1);scene.add(C.g);
+ const far=['seonun','bangjang','gosan'].map((k,i)=>{const[x,z]=World.pt(k),c=Creature.make(true);c.g.position.set(x,H(x,z)+.1,z);c.g.scale.setScalar(1.5);scene.add(c.g);c.t=i;return c});
 
  /* 생물 아래의 불과 구름, 비 */
  const uE={uT:Creature.uT,uP:{value:1}},eg=new T.BufferGeometry();{const N=mob?70:150,a=[],b=[];for(let i=0;i<N;i++){const t=Math.random()*6.28,r=Math.random()**.5*2.3;a.push(sin(t)*r,0,cos(t)*r*.8);b.push(Math.random(),.4+Math.random())}eg.setAttribute('position',new T.Float32BufferAttribute(a,3));eg.setAttribute('q',new T.Float32BufferAttribute(b,2))}
@@ -108,7 +108,7 @@ async function main(){
   let da=((face-pp.a+PI)%(2*PI)+2*PI)%(2*PI)-PI;pp.a+=da*(first?1:1-exp(-dt*6));pp.y=H(pp.x,pp.z)+.06;P.g.position.set(pp.x,pp.y,pp.z);P.g.rotation.y=pp.a;P.set(mode==='intro'?0:rise,ph*9,walk);
   // 생물: 자리를 옮길 뿐 몸은 돌리지 않음
   const k=first?1:1-exp(-dt*2.6),ox=A.x,oz=A.z,up=C.open,ty=mix(foot(ax,az),hov(ax,az)+1.6+walk*1.1,up);A.x+=(ax-A.x)*k;A.z+=(az-A.z)*k;A.y+=(ty-A.y)*(first?1:1-exp(-dt*1.8));A.y=max(A.y,mix(foot(A.x,A.z),hov(A.x,A.z)+.25,up));if(dt>0&&!first){Vv.x+=((A.x-ox)/dt-Vv.x)*min(1,dt*4);Vv.z+=((A.z-oz)/dt-Vv.z)*min(1,dt*4)}else Vv.set(0,0,0);
-  const sp=hypot(Vv.x,Vv.z);big+=((view==='over'?3.0:1)-big)*(first?1:1-exp(-dt*2.4));C.g.position.copy(A);C.g.rotation.y=0;C.g.scale.setScalar(.88*big);const fly=mode==='walk'?play||sp>1.2:sp>(C.fl?.9:1.8);C.fl=fly;if(first)C.fold(fly?0:1);const wh=.88*big;C.update(dt,{v:clamp(sp/11),fly,wy:(H(A.x+5.6*wh,A.z+2.3*wh)-A.y)/wh*(1-up),greet:C.gr,scroll:mode==='stop'&&TX[at].sc?1:0,vx:Vv.x*.28,vz:Vv.z*.28});
+  const sp=hypot(Vv.x,Vv.z);big+=((view==='over'?3.0:1)-big)*(first?1:1-exp(-dt*2.4));C.g.position.copy(A);C.g.rotation.y=0;C.g.scale.setScalar(big);const fly=mode==='walk'?play||sp>1.2:sp>(C.fl?.9:1.8);C.fl=fly;if(first)C.fold(fly?0:1);const wh=big;C.update(dt,{v:clamp(sp/11),fly,wy:(H(A.x+6.5*wh,A.z+2.2*wh)-A.y)/wh*(1-up),greet:C.gr,scroll:mode==='stop'&&TX[at].sc?1:0,vx:Vv.x*.28,vz:Vv.z*.28});
   for(const c of far){const g=c.g.position,vis=view==='over'||hypot(g.x-F.x,g.z-F.z)<150;c.g.visible=vis;if(vis)c.update(dt,{v:0,greet:.3})}fire.intensity=(1.2+.35*sin(ph*7.3)*sin(ph*3.1))*(.55+.45*storm);
   const nl=sp<2.2?'':abs(Vv.x)>abs(Vv.z)?(Vv.x>0?'동쪽, 소의 얼굴':'서쪽, 사자의 얼굴'):(Vv.z>0?'남쪽, 사람의 얼굴':'북쪽, 독수리의 얼굴');if(nl!==lead){lead=nl;put('#leadText',nl);$('#lead').classList.toggle('on',!!nl)}
   // 하늘
@@ -120,17 +120,17 @@ async function main(){
   // 눈길
   const asp=cam.aspect,por=asp<1?clamp(1/asp,1,2.1):1,w=el.clientWidth;let c;const q=stop(at);
   if(view==='over')c={x:6+U.px,y:0,z:(asp<1?12:11)+U.pz,yaw:0,pitch:1.04,d:asp<1?255/asp*1.42:max(390,390*1.55/asp)};
-  else if(view==='near')c={x:A.x+(asp<1?1.0:1.5),y:A.y+(asp<1?6.6:7.0),z:A.z,yaw:.12,pitch:-.02,d:asp<1?23:16};
-  else if(mode==='intro')c={x:q.x+(asp<1?3.2:1.6),y:q.y+(asp<1?4.8:4.5),z:q.z-3,yaw:-.02,pitch:.035,d:asp<1?39:24};
-  else if(mode==='stop'){const sw=calm?0:sin(t*.12)*.05;c={x:q.mx*.34+q.ax*.52+q.x*.14+(asp<1?1.6:.6),y:q.y+(asp<1?4.9:4.2),z:q.mz*.35+q.az*.25+q.z*.40,yaw:VW[at%8][1]+sw,pitch:at===8?.07:VW[at%8][2],d:28*(asp<1?mix(1,por,.72):1)}}
-  else c={x:mix(pp.x,A.x,.55),y:mix(pp.y,A.y,.5)+3.6,z:mix(pp.z,A.z,.5),yaw:clamp(-Vv.x*.045,-.55,.55),pitch:.27,d:31*(asp<1?mix(1,por,.5):1)};
+  else if(view==='near')c={x:A.x+(asp<1?1.0:1.5),y:A.y+(asp<1?10.3:10.4),z:A.z,yaw:.10,pitch:-.13,d:asp<1?31:20};
+  else if(mode==='intro')c={x:q.x+(asp<1?3.2:1.6),y:q.y+(asp<1?7.0:7.4),z:q.z-3,yaw:-.02,pitch:-.10,d:asp<1?47:31};
+  else if(mode==='stop'){const sw=calm?0:sin(t*.12)*.05;c={x:q.mx*.34+q.ax*.52+q.x*.14+(asp<1?1.6:.6),y:q.y+(asp<1?6.6:6.2),z:q.mz*.35+q.az*.25+q.z*.40,yaw:VW[at%8][1]+sw,pitch:at===8?.02:VW[at%8][2]-.07,d:33*(asp<1?mix(1,por,.72):1)}}
+  else c={x:mix(pp.x,A.x,.55),y:mix(pp.y,A.y,.5)+5.4,z:mix(pp.z,A.z,.5),yaw:clamp(-Vv.x*.045,-.55,.55),pitch:.17,d:35*(asp<1?mix(1,por,.5):1)};
   const kc=first?1:1-exp(-dt*(mode==='walk'?2.4:1.5));for(const o in F)F[o]+=(c[o]-F[o])*kc;
   const yaw=F.yaw+U.yaw,d=F.d*U.z,ne=view==='over'?-.2:need(F.x,F.y,F.z,yaw,d);nd+=(ne-nd)*(first?1:1-exp(-dt*4));const pi=clamp(max(F.pitch+U.pitch,min(nd,1.25)),-.12,1.5);cam.position.set(F.x+sin(yaw)*cos(pi)*d,F.y+sin(pi)*d,F.z+cos(yaw)*cos(pi)*d);cam.position.y=max(cam.position.y,H(cam.position.x,cam.position.z)+.75);cam.lookAt(F.x,F.y,F.z);
   cam.near=view==='over'?4:.3;const cw=el.clientWidth,ch=el.clientHeight,on=mode!=='intro',wide=cw>=900;const sx=on&&wide?-min(190,cw*.13):!on&&wide?-cw*.17:0,sy=wide?(on?ch*(view==='over'?.085:.015):0):on?(card.classList.contains('shut')?40:card.offsetHeight*.42):ch*.17;F2.x+=(sx-F2.x)*kc;F2.y+=(sy-F2.y)*kc;cam.setViewOffset(cw,ch,F2.x,F2.y,cw,ch);
   $('#needle').style.transform=`rotate(${yaw}rad)`;scene.fog.density+=((view==='over'?.24/max(240,F.d):mix(.0052,.0074,storm))-scene.fog.density)*kc;uE.uP.value=el.height/900/ (view==='over'?1:1);
   v3.set(mix(pp.x,A.x,.5),mix(pp.y,A.y,.5),mix(pp.z,A.z,.5));if(mode!=='walk')v3.set(mix(q.mx,A.x,.5),q.y,mix(q.mz,A.z,.5));st.light(storm,v3);uR.uC.value.copy(cam.position);first=false}
  const F2={x:0,y:0};
- function labels(){const w=el.clientWidth,h=el.clientHeight,used=[];const cd=cam.position.distanceTo(A);v3.set(A.x,A.y+5,A.z).project(cam);const cX=(v3.x*.5+.5)*w,cY=(-v3.y*.5+.5)*h,cR=view==='over'?0:h/(2*Math.tan(cam.fov*PI/360))/cd;LB.forEach((l,i)=>{v3.copy(l.p);const d=v3.distanceTo(cam.position);v3.project(cam);const X=(v3.x*.5+.5)*w,Y=(-v3.y*.5+.5)*h;let o=mode!=='intro'&&v3.z<1&&X>-60&&X<w+60&&Y>50&&Y<h-20?1:0;if(view!=='over'){o*=l.c==='st'?1-sst(70,120,d):1-sst(45,95,d);if(view==='near')o*=.0;if(l.c==='st'&&i===at%8&&mode==='stop'||d>cd-4&&X>cX-cR*7&&X<cX+cR*9&&Y>cY-cR*7&&Y<cY+cR*5.5)o=0}else if(w<700&&l.c==='mn')o=0;
+ function labels(){const w=el.clientWidth,h=el.clientHeight,used=[];const cd=cam.position.distanceTo(A);v3.set(A.x,A.y+6.5,A.z).project(cam);const cX=(v3.x*.5+.5)*w,cY=(-v3.y*.5+.5)*h,cR=view==='over'?0:h/(2*Math.tan(cam.fov*PI/360))/cd;LB.forEach((l,i)=>{v3.copy(l.p);const d=v3.distanceTo(cam.position);v3.project(cam);const X=(v3.x*.5+.5)*w,Y=(-v3.y*.5+.5)*h;let o=mode!=='intro'&&v3.z<1&&X>-60&&X<w+60&&Y>50&&Y<h-20?1:0;if(view!=='over'){o*=l.c==='st'?1-sst(70,120,d):1-sst(45,95,d);if(view==='near')o*=.0;if(l.c==='st'&&i===at%8&&mode==='stop'||d>cd-4&&X>cX-cR*7&&X<cX+cR*9&&Y>cY-cR*7&&Y<cY+cR*5.5)o=0}else if(w<700&&l.c==='mn')o=0;
    if(o>.05){const bw=l.d.offsetWidth/2+4,bh=20;if(used.some(u=>abs(u[0]-X)<u[2]+bw&&abs(u[1]-Y)<u[3]+bh))o=0;else used.push([X,Y,bw,bh])}l.d.style.opacity=o;l.d.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-100%)`})}
 
  let last=0,slow=0,cnt=0,Q=1,acc=0,ready=1e12;const frame=n=>{requestAnimationFrame(frame);if(document.hidden)return;const raw=(n-last)/1000;last=n;const dt=min(.05,max(.001,raw));

@@ -8,7 +8,7 @@ const mob=Math.min(innerWidth,innerHeight)<600||(navigator.maxTouchPoints>2&&inn
 const noise=`float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<${mob?4:6};i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+17.1;a*=.5;}return s;}`;
-const sky={uT:{value:0},uStorm:{value:1},uFlash:{value:0},uFD:{value:new T.Vector3(0,.3,-1)},uBow:{value:.05},uO:{value:new T.Vector3(.05,.36,-1).normalize()},uGl:{value:1},uDusk:{value:0},uRing:{value:1}};
+const sky={uT:{value:0},uStorm:{value:1},uFlash:{value:0},uFD:{value:new T.Vector3(0,.3,-1)},uBow:{value:.05},uO:{value:new T.Vector3(.05,.47,-1).normalize()},uGl:{value:1},uDusk:{value:0},uRing:{value:1}};
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:sky,vertexShader:`varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,
 fragmentShader:`varying vec3 vD;uniform float uT,uStorm,uFlash;uniform vec3 uFD;uniform float uBow,uGl,uDusk,uRing;uniform vec3 uO;${noise}
 vec3 spec(float t){return clamp(vec3(1.5-abs(4.*t-.5)*1.3,1.5-abs(4.*t-1.9)*1.1,1.5-abs(4.*t-3.2)*1.2),0.,1.);}
@@ -72,7 +72,7 @@ function init(el){
   sun.color.setRGB(1,m(.80,.80),m(.60,.56));sun.intensity=m(1.65,2.45);hemi.intensity=m(.42,.80);key.intensity=m(.62,.6);fi.uniforms.x.value=m(1.12,.98);
   sun.target.position.copy(f);sun.position.set(f.x-26,f.y+34,f.z-22);key.target.position.copy(f);key.position.set(f.x+m(14,20),f.y+16,f.z+34)};
  /* 관람 장면: 같은 하늘과 마무리를 쓰되 빛과 눈은 따로 둠 */
- const mk=()=>{const sc=new T.Scene(),cm=new T.PerspectiveCamera(60,1,.14,9000),d=new T.Mesh(dome.geometry,dome.material);d.frustumCulled=false;d.renderOrder=-10;sc.add(d);sc.fog=new T.FogExp2(0,.001);fogColor(0,sc.fog.color);const hm=new T.HemisphereLight('#aebbd4','#7d6648',.86),s=new T.DirectionalLight('#ffe0b4',2.02);s.castShadow=true;s.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);s.shadow.bias=-.0007;s.shadow.normalBias=.06;Object.assign(s.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:10,far:330});sc.add(hm,s,s.target);return{scene:sc,cam:cm,hemi:hm,sun:s}},use=o=>{act=o||{scene,cam};if(!o){sky.uO.value.set(.05,.36,-1).normalize();sky.uGl.value=1;sky.uDusk.value=0}sky.uRing.value=o?0:1;fi.uniforms.x.value=o?1.02:1.12;size()};
+ const mk=()=>{const sc=new T.Scene(),cm=new T.PerspectiveCamera(60,1,.14,9000),d=new T.Mesh(dome.geometry,dome.material);d.frustumCulled=false;d.renderOrder=-10;sc.add(d);sc.fog=new T.FogExp2(0,.001);fogColor(0,sc.fog.color);const hm=new T.HemisphereLight('#aebbd4','#7d6648',.86),s=new T.DirectionalLight('#ffe0b4',2.02);s.castShadow=true;s.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);s.shadow.bias=-.0007;s.shadow.normalBias=.06;Object.assign(s.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:10,far:330});sc.add(hm,s,s.target);return{scene:sc,cam:cm,hemi:hm,sun:s}},use=o=>{act=o||{scene,cam};if(!o){sky.uO.value.set(.05,.47,-1).normalize();sky.uGl.value=1;sky.uDusk.value=0}sky.uRing.value=o?0:1;fi.uniforms.x.value=o?1.02:1.12;size()};
  new ResizeObserver(size).observe(el);size();
  return{r,scene,cam,env,sun,hemi,key,render,size,quality,light,A,sky,fin:fi,mk,use}}
 return{init,mob,calm,noise,sky}})();
