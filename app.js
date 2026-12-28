@@ -61,6 +61,8 @@ async function main(){
  const stop=i=>S[i%8],hov=(x,z)=>{let h=-9;for(const[a,b]of[[0,0],[2.6,0],[-2.6,0],[0,2.2],[0,-2.2],[4.9,2.0]])h=max(h,H(x+a,z+b));return h},foot=(x,z)=>max(H(x,z),H(x+.6,z),H(x-.6,z),H(x,z+.3))+.02;
  /* 산이 눈길을 막지 않도록 필요한 만큼 고개를 듦 */
  const need=(x,y,z,yaw,d)=>{let m=-.2;for(let r=5;r<=d+1;r+=1.7)m=max(m,Math.asin(clamp((H(x+sin(yaw)*r,z+cos(yaw)*r)+1.3-y)/r,-1,.97)));return m};
+ /* 산 위의 세 천사가 보는 자리와 순례자 사이에 들면 옆으로 비켜서 봄. 휴대전화는 더 멀리서 보므로 성송면에서 고산의 천사 몸속으로 화면이 들어가곤 했음. 고산의 천사는 길이 서쪽으로 이어지므로 늘 서쪽으로만 비켜, 걷는 도중에 몸을 가로지르지 않게 함 */
+ let sk=0;const wr=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,skirt=(c,dt)=>{let to=0;for(const f of far){const g=f.g.position,dx=g.x+3.3-c.x,dz=g.z-c.z,r=hypot(dx,dz),k=1-sst(c.d+16,c.d+36,r),a=wr(Math.atan2(dx,dz)-c.yaw),n=Math.asin(min(.95,14/max(r,1)));if(k<=0){f.sd=0;continue}if(f.t===2){if(a<n&&a>-2)to+=k*(a-n);continue}if(abs(a)>=n){f.sd=0;continue}f.sd=f.sd||(a>0?1:-1);to+=k*(a-f.sd*n)}sk=first?to:sk+clamp(to-sk,-.5*dt,.5*dt);c.yaw+=sk};
  const VW=S.map(q=>{let b=[1e9,0,.2];const x=q.mx*.40+q.ax*.42+q.x*.18,z=q.mz*.35+q.az*.25+q.z*.40,y=q.y+3.3;for(const w of[.05,-.2,.3,-.45,.55,-.7,.8]){const p=max(.205,need(x,y,z,w,25)),c=abs(w)*.55+(p-.205)*1.5;if(c<b[0])b=[c,w,p]}return b});let nd=0;
  const dur=i=>8.5+LG[i].km*.56;
 
@@ -109,7 +111,7 @@ async function main(){
   // 생물: 자리를 옮길 뿐 몸은 돌리지 않음
   const k=first?1:1-exp(-dt*2.6),ox=A.x,oz=A.z,up=C.open,ty=mix(foot(ax,az),hov(ax,az)+1.6+walk*1.1,up);A.x+=(ax-A.x)*k;A.z+=(az-A.z)*k;A.y+=(ty-A.y)*(first?1:1-exp(-dt*1.8));A.y=max(A.y,mix(foot(A.x,A.z),hov(A.x,A.z)+.25,up));if(dt>0&&!first){Vv.x+=((A.x-ox)/dt-Vv.x)*min(1,dt*4);Vv.z+=((A.z-oz)/dt-Vv.z)*min(1,dt*4)}else Vv.set(0,0,0);
   const sp=hypot(Vv.x,Vv.z);big+=((view==='over'?3.0:1)-big)*(first?1:1-exp(-dt*2.4));C.g.position.copy(A);C.g.rotation.y=0;C.g.scale.setScalar(big);const fly=mode==='walk'?play||sp>1.2:sp>(C.fl?.9:1.8);C.fl=fly;if(first)C.fold(fly?0:1);const wh=big;C.update(dt,{v:clamp(sp/11),fly,wy:(H(A.x+6.5*wh,A.z+2.2*wh)-A.y)/wh*(1-up),greet:C.gr,scroll:mode==='stop'&&TX[at].sc?1:0,vx:Vv.x*.28,vz:Vv.z*.28});
-  for(const c of far){const g=c.g.position,vis=view==='over'||hypot(g.x-F.x,g.z-F.z)<150;c.g.visible=vis;if(vis)c.update(dt,{v:0,greet:.3})}fire.intensity=(1.2+.35*sin(ph*7.3)*sin(ph*3.1))*(.55+.45*storm);
+  for(const c of far){const g=c.g.position,vis=view==='over'||hypot(g.x-F.x,g.z-F.z)<150&&hypot(g.x-cam.position.x,g.z-cam.position.z)>11;c.g.visible=vis;if(vis)c.update(dt,{v:0,greet:.3})}fire.intensity=(1.2+.35*sin(ph*7.3)*sin(ph*3.1))*(.55+.45*storm);
   const nl=sp<2.2?'':abs(Vv.x)>abs(Vv.z)?(Vv.x>0?'동쪽, 소의 얼굴':'서쪽, 사자의 얼굴'):(Vv.z>0?'남쪽, 사람의 얼굴':'북쪽, 독수리의 얼굴');if(nl!==lead){lead=nl;put('#leadText',nl);$('#lead').classList.toggle('on',!!nl)}
   // 하늘
   const p=mode==='walk'?clamp(t/dur(at)):0,jt=mode==='intro'?1:mix(TX[at].st,TX[min(8,at+1)].st,p),want=sky===1?1:sky===2?0:jt;storm+=(want-storm)*(first?1:1-exp(-dt*.9));Stage.sky.uT.value+=dt;Creature.uT.value+=dt;Creature.uGust.value=.35+storm*.6;
@@ -124,6 +126,7 @@ async function main(){
   else if(mode==='intro')c={x:q.x+(asp<1?3.2:1.6),y:q.y+(asp<1?7.0:7.4),z:q.z-3,yaw:-.02,pitch:-.10,d:asp<1?47:31};
   else if(mode==='stop'){const sw=calm?0:sin(t*.12)*.05;c={x:q.mx*.34+q.ax*.52+q.x*.14+(asp<1?1.6:.6),y:q.y+(asp<1?6.6:6.2),z:q.mz*.35+q.az*.25+q.z*.40,yaw:VW[at%8][1]+sw,pitch:at===8?.02:VW[at%8][2]-.07,d:33*(asp<1?mix(1,por,.72):1)}}
   else c={x:mix(pp.x,A.x,.55),y:mix(pp.y,A.y,.5)+5.4,z:mix(pp.z,A.z,.5),yaw:clamp(-Vv.x*.045,-.55,.55),pitch:.17,d:35*(asp<1?mix(1,por,.5):1)};
+  if(view==='follow'&&mode!=='intro')skirt(c,dt);else sk=0;
   const kc=first?1:1-exp(-dt*(mode==='walk'?2.4:1.5));for(const o in F)F[o]+=(c[o]-F[o])*kc;
   const yaw=F.yaw+U.yaw,d=F.d*U.z,ne=view==='over'?-.2:need(F.x,F.y,F.z,yaw,d);nd+=(ne-nd)*(first?1:1-exp(-dt*4));const pi=clamp(max(F.pitch+U.pitch,min(nd,1.25)),-.12,1.5);cam.position.set(F.x+sin(yaw)*cos(pi)*d,F.y+sin(pi)*d,F.z+cos(yaw)*cos(pi)*d);cam.position.y=max(cam.position.y,H(cam.position.x,cam.position.z)+.75);cam.lookAt(F.x,F.y,F.z);
   cam.near=view==='over'?4:.3;const cw=el.clientWidth,ch=el.clientHeight,on=mode!=='intro',wide=cw>=900;const sx=on&&wide?-min(190,cw*.13):!on&&wide?-cw*.17:0,sy=wide?(on?ch*(view==='over'?.085:.015):0):on?(card.classList.contains('shut')?40:card.offsetHeight*.42):ch*.17;F2.x+=(sx-F2.x)*kc;F2.y+=(sy-F2.y)*kc;cam.setViewOffset(cw,ch,F2.x,F2.y,cw,ch);
