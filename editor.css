@@ -1,0 +1,38 @@
+/* 고치기 화면 */
+.ed #card,.ed #lead,.ed #ctl,.ed #info,.ed #sky,.ed #intro{display:none}
+.ed .lb.go{pointer-events:none}
+#ed{position:fixed;z-index:5;right:16px;top:70px;bottom:calc(20px + var(--edb,84px));width:340px;display:none;flex-direction:column;background:rgba(22,18,15,.93);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ed #ed{display:flex}
+#edH{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+#edH b{font:700 19px var(--serif);margin-right:auto}
+#ed button,#edV button,#edBack{border:1px solid var(--line);border-radius:5px;font-size:15px;color:#efe2c6}
+#ed button:hover,#edV button:hover{border-color:var(--gold)}
+#ed button:disabled{opacity:.36;cursor:default}
+#edH button{padding:0 11px}#edFold{display:none}
+#edS{padding:6px 16px;font-size:14px;color:var(--dim);border-bottom:1px solid var(--line)}#edS.ok{color:var(--beryl)}#edS.no{color:#f0b98a}
+#edB{padding:4px 16px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(226,176,97,.4) transparent;flex:1}
+#edB h3{font:700 16px var(--sans);color:var(--gold);margin:18px 0 8px}#edB h2{font:700 22px/1.3 var(--serif);margin-top:12px}
+#edB p{font-size:15px;line-height:1.6;color:#ddd0b5;margin-top:8px}
+.edG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.edG button{padding:0 4px}
+.edW{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.edW button{flex:1 1 auto}
+#ed .pri{background:var(--gold);color:#231708;border-color:var(--gold);font-weight:700}#ed .del{color:#f3b7a0;border-color:rgba(230,130,100,.45)}
+#ed [aria-pressed=true],#edV [aria-pressed=true]{background:rgba(127,208,176,.20);border-color:var(--beryl);color:var(--ink)}
+.edPad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.edPad button{padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.edPad .n{grid-area:1/2}.edPad .w{grid-area:2/1}.edPad .s{grid-area:2/2}.edPad .e{grid-area:2/3}.edPad .u{grid-area:1/4}.edPad .d{grid-area:2/4}
+#ed label{display:block;margin-top:12px;font-size:15px;color:var(--dim)}#ed label output{float:right;color:var(--ink)}
+#ed input[type=range]{width:100%;height:36px;accent-color:var(--gold);display:block;margin:0}
+#ed input[type=text],#ed textarea{width:100%;margin-top:4px;background:#0f0c0a;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 11px;font:16px/1.55 var(--sans);resize:vertical}
+.edC{display:flex;flex-wrap:wrap;gap:8px}#ed .edC label{margin:0;font-size:14px;text-align:center}.edC input{display:block;width:52px;height:44px;padding:2px;border:1px solid var(--line);border-radius:5px;background:none;cursor:pointer}
+.edL{display:flex;align-items:center;gap:6px;margin-top:6px}.edL span{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.edL button{padding:0 10px;font-size:14px!important}
+#ed details{margin-top:14px;border-top:1px solid var(--line)}#ed summary{padding:12px 0 6px;cursor:pointer;color:var(--gold);font-weight:700;font-size:16px}
+#edV{position:fixed;z-index:4;left:20px;bottom:calc(20px + var(--edb,84px));display:none;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 400px)}.ed #edV{display:flex}#edV button{background:var(--glass);padding:0 13px}
+.ed #vHint,.ed.visit #edV [data-m]{display:none}.ed.visit #edV{left:auto;right:368px;bottom:auto;top:72px}
+.ed #vCard{max-width:calc(100vw - 400px)}.ed #vTop{right:20px}
+#edBack{position:fixed;z-index:6;right:16px;top:70px;display:none;background:var(--gold);color:#231708;font-weight:700;padding:0 18px}.edp #edBack{display:block}
+#edT{position:fixed;z-index:7;left:50%;top:84px;transform:translateX(-50%);background:#f3e9d2;color:#231708;border-radius:5px;padding:9px 18px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100vw - 32px);text-align:center}#edT.on{opacity:1}
+@media(max-width:899px){
+ #ed{left:8px;right:8px;top:auto;width:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--edb,76px));max-height:46vh}
+ #ed.shut #edB,#ed.shut #edS{display:none}#edFold{display:block}#edH{padding:5px 6px 5px 14px}#edH b{font-size:17px}#edS{padding:4px 14px}
+ #edV,.ed.visit #edV{left:8px;right:auto;top:calc(max(14px,env(safe-area-inset-top)) + 54px);bottom:auto;max-width:calc(100vw - 72px)}#edV button{padding:0 10px;font-size:14px}
+ .ed.visit #edV{top:calc(max(14px,env(safe-area-inset-top)) + 60px)}
+ .ed.visit #ed{max-height:34vh}.ed #vCard{display:none}.edG{grid-template-columns:repeat(4,minmax(0,1fr))}.edG button{font-size:14px!important}#edBack{top:auto;bottom:calc(50vh)}}
